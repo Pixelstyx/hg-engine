@@ -9,6 +9,7 @@
 #include "graphics.h"
 #include "heap.h"
 #include "message.h"
+#include "party_menu.h"
 #include "player_data.h"
 #include "save.h"
 #include "sound.h"

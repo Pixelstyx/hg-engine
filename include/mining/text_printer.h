@@ -4,6 +4,7 @@
 #include "types.h"
 
 #include "message.h"
+#include "task.h"
 #include "window.h"
 
 typedef void (*MiningTextPrinterCallback)(int);
