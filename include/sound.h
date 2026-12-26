@@ -170,4 +170,6 @@ void LONG_CALL PlaySE(u32 se);
 BOOL LONG_CALL GF_Snd_LoadSeq(int seqNo);
 int LONG_CALL NNSi_SndArcLoadBank(int bankNo, u32 loadFlag, void *heap, BOOL bSetAddr, struct SNDBankData **pData);
 
+void LONG_CALL Sound_SetSceneAndPlayBGM(u8 scene, u16 seqNo, int unused);
+
 #endif // SOUND_H

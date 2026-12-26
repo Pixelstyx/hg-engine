@@ -114,6 +114,30 @@ typedef struct NNSG2dScreenData {
     u32 rawData[1]; // screen data (variable length)
 } NNSG2dScreenData;
 
+typedef struct SpriteResourcesHeader {
+    void *imageProxy; // const NNSG2dImageProxy
+    void *charData; // const NNSG2dCharacterData
+    void *paletteProxy; // const NNSG2dImagePaletteProxy
+    void *cellBank; // NNSG2dCellDataBank
+    void *cellAnimBank; // const NNSG2dCellAnimBankData
+    void *multiCellBank; // const NNSG2dMultiCellDataBank
+    void *multiCellAnimBank; // const NNSG2dMultiCellAnimBankData
+    BOOL isVRamTransfer;
+    u8 priority;
+    u8 padding_21[3];
+} SpriteResourcesHeader;
+
+typedef struct AffineSpriteListTemplate {
+    void *list; // SpriteList
+    const void *resourceData; // SpriteResourcesHeader
+    VecFx32 position;
+    VecFx32 affineScale;
+    u16 affineZRotation;
+    u32 priority;
+    int vramType; // enum NNS_G2D_VRAM_TYPE
+    int heapID; // enum HeapID
+} AffineSpriteListTemplate;
+
 #define GF_BGL_FRAME0_M (0)
 #define GF_BGL_FRAME1_M (1)
 #define GF_BGL_FRAME2_M (2)
@@ -167,7 +191,6 @@ void LONG_CALL OAM_ObjectAnimeSeqSetCap(void *, int anim_no);
 u32 LONG_CALL GfGfxLoader_LoadCharData(u32 narcId, s32 memberNo, void *bgConfig, u32 layer, u32 tileStart, u32 szByte, BOOL isCompressed, u32 heapId);
 void LONG_CALL PaletteData_LoadNarc(void *data, u32 narcID, s32 memberNo, u32 heapID, u32 bufferID, u32 size, u16 pos);
 void LONG_CALL DrawFrameAndWindow2(void *window, BOOL dont_copy_to_vram, u16 baseTile, u8 palette_num);
-void LONG_CALL AddWindowParameterized(void *bgConfig, void *window, u8 bgId, u8 x, u8 y, u8 width, u8 height, u8 paletteNum, u16 baseTile);
 void LONG_CALL Sprite_SetDrawFlag(void *sprite, BOOL draw);
 void *LONG_CALL GfGfxLoader_GetCharData(u32 narcId, s32 memberNo, BOOL isCompressed, void **ppCharData, u32 heapId);
 BOOL LONG_CALL SpriteSystem_LoadCharResObjAtEndWithHardwareMappingType(void *spriteSystem, void *spriteManager, int narcId, int fileId, BOOL compressed, int vram, int resId);
@@ -177,5 +200,13 @@ void LONG_CALL LoadOpenSPAToEmitter(/*SPLEmitter*/ void *emitter, void *data, u3
 void *LONG_CALL OpenSPAFileInHeap(u32 narcId, int fileId, u32 heapId);
 void LONG_CALL QueueEmitterWithCallback(/*SPLEmitter*/ void *emitter, int res_no, void (*fp_callback)(/*SPLEmitter*/ void *), void *arg);
 void LONG_CALL particleEmitCallback(/*SPLEmitter*/ void *partyMenu);
+
+void LONG_CALL Sprite_SetMatrix(void *sprite, VecFx32 *vec); // Sprite
+void LONG_CALL Sprite_SetAnimActiveFlag(void *sprite, BOOL flag); // Sprite
+void LONG_CALL Sprite_SetAnimCtrlSeq(void *sprite, int seq); // Sprite
+void *LONG_CALL Sprite_CreateAffine(const void *template); // SpriteTemplate, returns Sprite
+
+BOOL LONG_CALL SpriteList_Delete(void *spriteList); // SpriteList
+void LONG_CALL SpriteList_RenderAndAnimateSprites(void *spriteList); // SpriteList
 
 #endif

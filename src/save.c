@@ -11,6 +11,7 @@
 #include "message.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
+#include "screen_fade.h"
 #include "script.h"
 #include "sprite.h"
 #include "task.h"

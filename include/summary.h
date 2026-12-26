@@ -96,8 +96,8 @@ struct SummaryPokemonData {
 
 struct SummaryState {
     /* 0x000 */ void *bgl;
-    /* 0x004 */ GF_BGL_BMPWIN defnWindows[34]; // two less windows apparently
-    /* 0x224 */ GF_BGL_BMPWIN *addlWindows;
+    /* 0x004 */ Window defnWindows[34]; // two less windows apparently
+    /* 0x224 */ Window *addlWindows;
     /* 0x228 */ u32 addlWindowCount;
 
     /* 0x22C */ struct SummaryBaseData *baseData;
@@ -166,7 +166,7 @@ void LONG_CALL Summary_NumberToString(struct SummaryState *summary, u32 arcMessa
  * @param[in]     color     The color to print the font in.
  * @param[in]     justify   Justification mode; see enum SummaryStringJustify.
  */
-void LONG_CALL Summary_PrintString(struct SummaryState *summary, GF_BGL_BMPWIN *window, u32 color, u32 justify);
+void LONG_CALL Summary_PrintString(struct SummaryState *summary, Window *window, u32 color, u32 justify);
 
 /**
  * @brief Print a string for a `current / max` visualization.

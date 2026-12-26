@@ -136,7 +136,6 @@ void LONG_CALL scrollObj(WEATHER_SYS_WORK *pWork, int *x, int *y);
 
 void LONG_CALL WeatherMoveReq(WEATHER_SYS_MOVE_WORK *p_work, int s_x, int e_x, int count_max);
 void LONG_CALL WeatherBGAlphaDef(int alpha1, int alpha2);
-void LONG_CALL GX_EngineAToggleLayers(int planes, int status);
 BOOL LONG_CALL WeatherMoveMain(WEATHER_SYS_MOVE_WORK *p_work);
 
 void LONG_CALL addWeatherSnow(WEATHER_SYS_WORK *pWork, int num);

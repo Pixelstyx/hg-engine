@@ -377,7 +377,6 @@ BOOL LONG_CALL CheckScriptFlagPassSave(SCRIPT_STATE *state, u16 flag_id);
 /* overlay func defines */
 void LONG_CALL Overlay_UnloadID(u32 ovl_id);
 void LONG_CALL Overlay_Load(u32 ovl_id, u32 mode);
-u32 LONG_CALL WIPE_SYS_EndCheck(void);
 void *LONG_CALL PROC_GetWork(void *proc);
 
 /* bag function defines are in bag.h */

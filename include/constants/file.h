@@ -2,26 +2,30 @@
 #define CONSTANTS_FILE_H
 
 // NARC files
-#define ARC_BATTLE_MOVE_SEQ    0
-#define ARC_BATTLE_SUB_SEQ     1
-#define ARC_PERSONAL           2
-#define ARC_MON_PIC            4
-#define ARC_MON_PIC_HEIGHT     5
-#define ARC_BATTLE_GFX         8
-#define ARC_MOVE_DATA          11
-#define ARC_ITEM_DATA          17
-#define ARC_ITEM_GFX_DATA      18
-#define ARC_POKEICON           20
-#define ARC_MSG_DATA           27
-#define ARC_CODE_ADDONS        28
-#define ARC_BATTLE_PARTICLES   29
-#define ARC_BATTLE_EFF_SEQ     30
-#define ARC_LEVELUP_LEARNSETS  33
-#define ARC_EVOLUTIONS         34
-#define ARC_TRAINER_DATA       55
-#define ARC_TRAINER_PARTY_DATA 56
-#define ARC_OTHER_MON_PIC      114
-#define ARC_SPRITE_OFFESTS     180
+#define ARC_BATTLE_MOVE_SEQ     0
+#define ARC_BATTLE_SUB_SEQ      1
+#define ARC_PERSONAL            2
+#define ARC_MON_PIC             4
+#define ARC_MON_PIC_HEIGHT      5
+#define ARC_BATTLE_GFX          8
+#define ARC_MOVE_DATA           11
+#define ARC_ITEM_DATA           17
+#define ARC_ITEM_GFX_DATA       18
+#define ARC_POKEICON            20
+#define ARC_MSG_DATA            27
+#define ARC_CODE_ADDONS         28
+#define ARC_BATTLE_PARTICLES    29
+#define ARC_BATTLE_EFF_SEQ      30
+#define ARC_LEVELUP_LEARNSETS   33
+#define ARC_EVOLUTIONS          34
+#define ARC_UG_TRAP             48
+#define ARC_UG_MINING_INTERFACE 50
+#define ARC_UG_MINING_ITEMS     53
+#define ARC_TRAINER_DATA        55
+#define ARC_TRAINER_PARTY_DATA  56
+#define ARC_UG_ANIM             62
+#define ARC_OTHER_MON_PIC       114
+#define ARC_SPRITE_OFFESTS      180
 // 194 and 195 interrupt the otherwise-sensical mapping of file 30 -> a030, every file after is offset by 2
 #define ARC_PBR_POKEGRA          194
 #define ARC_PBR_OTHERPOKE        195
@@ -108,6 +112,12 @@
 
 #define MSG_DATA_ITEM_FILE(base, gen) ((base) + (((gen) - GEN4) * 4))
 
+// TODO: PR Custom msg data bank offsets to main
+#define BASE_MSG_DATA_BANK_NUM (MSG_DATA_ITEM_GIVE_ITEM_GEN9 + 1)
+
+#define MSG_DATA_MINING                   (BASE_MSG_DATA_BANK_NUM)
+#define MSG_DATA_MINING_ITEM_NAME_ARTICLE (BASE_MSG_DATA_BANK_NUM + 1)
+
 // heap IDs
 #define HEAPID_DEFAULT     0
 #define HEAPID_MAIN_HEAP   3
@@ -115,6 +125,10 @@
 #define HEAPID_BATTLE_HEAP 5
 #define HEAPID_WORLD       11
 #define HEAP_ID_PARTY_MENU 12
+
+#define HEAP_ID_MAX 161
+
+#define HEAP_ID_MINING (HEAP_ID_MAX)
 
 // overlay id's
 #define OVERLAY_WIFI                                 0
@@ -151,6 +165,10 @@
 #define OVERLAY_CREATETRADEMON                       151
 #define OVERLAY_BATTLE_SELECTIONSCREENINPUT          152
 #define OVERLAY_BATTLE_ABILITY_POPUP                 153
+
+#define NUM_BASE_OVERLAYS (OVERLAY_BATTLE_ABILITY_POPUP + 1)
+
+#define OVERLAY_MINING (NUM_BASE_OVERLAYS)
 
 #define MAX_ACTIVE_OVERLAYS 8
 

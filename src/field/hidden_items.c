@@ -3,6 +3,7 @@
 #include "constants/file.h"
 #include "constants/item.h"
 
+#include "heap.h"
 #include "map_events_internal.h"
 #include "pokemon.h"
 #include "script.h"
@@ -26,7 +27,6 @@ typedef struct ScriptEnvironment ScriptEnvironment;
 
 void *LONG_CALL FieldSysGetAttrAddrInternal(ScriptEnvironment *env, int field);
 BOOL LONG_CALL FieldSystem_FlagCheck(FieldSystem *fieldSystem, u16 flagId);
-void *LONG_CALL Heap_Alloc(int heapId, u32 size);
 const BG_EVENT *LONG_CALL Field_GetBgEvents(FieldSystem *fieldSystem);
 u32 LONG_CALL Field_GetNumBgEvents(const FieldSystem *fieldSystem);
 u32 LONG_CALL PlayerAvatar_GetXCoord(FIELD_PLAYER_AVATAR *playerAvatar);

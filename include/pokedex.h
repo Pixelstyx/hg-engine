@@ -24,4 +24,6 @@ struct Save_DexData {
     u16 lure;
 };
 
+BOOL LONG_CALL Pokedex_GetNatDexFlag(const void *pokedex); // Save_DexData
+
 #endif

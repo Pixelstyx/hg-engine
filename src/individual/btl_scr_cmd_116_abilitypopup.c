@@ -50,7 +50,7 @@ static void AbilityPopup_SlideIn(void *data)
     struct ABILITY_POPUP_WORK *work = (struct ABILITY_POPUP_WORK *)data;
     struct BattleSystem *bsys = work->bsys;
     struct BattleStruct *sp = bsys->sp;
-    struct Window *window = &bsys->window[1];
+    Window *window = &bsys->window[1];
     void *bgConfig = bsys->bgConfig;
     void *palette = bsys->palette;
     int side = work->side;

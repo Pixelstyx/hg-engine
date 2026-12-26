@@ -16,10 +16,6 @@
 #define TILEMAP_FILL_KEEP_PAL 16 // Do not replace the selected palette index
 #define TILEMAP_FILL_OVWT_PAL 17 // Fill value includes palette
 
-#define LIST_HEADER         -3
-#define LIST_CANCEL         -2
-#define LIST_NOTHING_CHOSEN -1
-
 #define _PARTY_MENU_WINDOW_ID_MAX 40
 #define _PARTY_MENU_SPRITE_ID_MAX 29
 
@@ -310,7 +306,7 @@ typedef struct PartyMenuMonsDrawState {
 
 typedef struct PartyMenuContextMenu {
     LISTMENUITEM *items;
-    struct Window *window;
+    Window *window;
     u8 unk_08;
     u8 unk_09;
     u8 numItems;
@@ -361,9 +357,9 @@ typedef struct PartyMenuContextButtonAnimData {
 
 struct PartyMenu {
     void *bgConfig;
-    struct Window windows[_PARTY_MENU_WINDOW_ID_MAX];
-    struct Window levelUpStatsWindow[1]; // 0x284
-    struct Window contextMenuButtonWindows[8]; // 0x294
+    Window windows[_PARTY_MENU_WINDOW_ID_MAX];
+    Window levelUpStatsWindow[1]; // 0x284
+    Window contextMenuButtonWindows[8]; // 0x294
     u16 unk_314[6 * 0x10];
     u16 unk_3D4[6 * 0x10];
     u16 unk_494[6 * 0x10];
@@ -429,7 +425,6 @@ void LONG_CALL PartyMenu_OpenContextMenu(struct PartyMenu *wk, u8 *items, u8 num
 void LONG_CALL sub_0207D1C8(struct PartyMenu *wk);
 void LONG_CALL PartyMenu_PrintMessageOnWindow33(struct PartyMenu *wk, int msgId, BOOL drawFrame);
 void LONG_CALL thunk_Sprite_SetPalIndex(void *sprites, int);
-void LONG_CALL Heap_FreeExplicit(u32 heapId, void *ptr);
 void LONG_CALL PartyMenu_PrintMessageOnWindow32(struct PartyMenu *partyMenu, int msgId, BOOL drawFrame);
 u16 LONG_CALL PartyMenu_GetCurrentMapSec(struct PartyMenu *partyMenu);
 BOOL LONG_CALL ShouldTakeMachineMoveItem(u16 itemId);

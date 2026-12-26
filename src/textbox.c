@@ -4,7 +4,7 @@
 
 #ifdef IMPLEMENT_TRANSPARENT_TEXTBOXES
 
-void Tr_TextBox(GF_BGL_BMPWIN *win)
+void Tr_TextBox(Window *win)
 {
     u8 type = 0; // force type 0 window from options
     reg_G2_BLDCNT = 0x1b4f; // 0001 1011 0100 1111 -> in order from lsb to msb -> bg0-3, alpha blending, BG0/1/3 + OBJ

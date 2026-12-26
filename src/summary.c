@@ -163,7 +163,7 @@ void Summary_ChangeStatScreenState(struct SummaryState *summary, u8 mode)
         PrintStatNumberWithColor(summary, 0, JUSTIFY_CENTER);
     } else {
         // Print cur and max
-        u8 xsize = summary->addlWindows[0].sizx * 8;
+        u8 xsize = summary->addlWindows[0].width * 8;
         Summary_PrintCurrentOverMax(
             summary,
             0,

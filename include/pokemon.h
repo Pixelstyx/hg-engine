@@ -595,8 +595,22 @@ typedef struct FollowMon {
     u32 unk1C;
 } FollowMon;
 
+typedef struct FieldSystemUnkSub4 {
+    u32 unk0;
+    void *field3dObjectTaskManager; // Field3dObjectTaskManager
+    void *drawMapNameInfo; // FieldDrawMapNameInfo
+    void *weatherManager; // WeatherManager
+    void *textureManager; // FieldTextureManager
+    void *unk14; // UnkStruct_Overlay35
+    void *unk18; // UnkStruct_020556FC
+    void *hBlankSystem; // HBlankSystem
+    void *unk20;
+    void *unk24;
+} FieldSystemUnkSub4;
+
 typedef struct FieldSystem {
-    /*  0x0 */ u8 unk0[0x8];
+    /*  0x0 */ void *processManager; // FieldProcessManager
+    /*  0x4 */ FieldSystemUnkSub4 *unk4;
     /*  0x8 */ void *bg_config;
     /*  0xc */ void *savedata; // SAVEDATA* savedata;
     /* 0x10 */ void *taskman; // TaskManager* taskman;

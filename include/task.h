@@ -57,5 +57,6 @@ void LONG_CALL TaskManager_Call(TaskManager *taskman, TaskFunc taskFunc, void *e
 BOOL LONG_CALL Task_TutorialBattle(TaskManager *taskManager);
 
 void LONG_CALL CallTask_StartEncounter(TaskManager *taskManager, BattleSetup *setup, s32 effect, s32 bgm, u32 *winFlag);
+BOOL LONG_CALL FieldSystem_IsRunningFieldOverlay(FieldSystem *fieldSystem);
 
 #endif

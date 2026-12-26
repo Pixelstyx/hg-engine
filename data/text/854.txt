@@ -1,0 +1,8 @@
+{STRVAR_1 25, 2, 0}\nwas obtained.
+The wall is bulging slightly.\nTry digging into it?
+Something pinged in the wall!\n{STRVAR_1 50, 0, 0} confirmed!
+The wall collapsed!
+Everything was dug up!
+Too bad!\nYour Bag is full!
+You obtained {STRVAR_1 25, 2, 0}, size {STRVAR_1 51, 1, 0}!
+Oh? There is a note tucked inside\nthe Explorer Kit.\r“Digging for Treasure and Spheres!”\rI’ve put a sledgehammer and pickax\nin your Explorer Kit!\rUse them, and you’ll be able to touch\nwalls to dig out all sorts of stuff!\rI’m sure you can dig them out before\nthe wall comes tumbling down!\rYou can do it!\nGood luck, youngster!

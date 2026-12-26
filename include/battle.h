@@ -1195,7 +1195,7 @@ typedef struct MessageFormat MessageFormat;
 struct BattleSystem {
     /* 0x00 */ u32 *unk0;
     /* 0x04 */ void * /*BgConfig **/ bgConfig;
-    /* 0x08 */ struct Window *window; // void * /*Window **/ window;
+    /* 0x08 */ Window *window;
     /* 0x0C */ MsgData *msgData;
     /* 0x10 */ u32 *unk10;
     /* 0x14 */ MessageFormat *msgFormat;
@@ -2644,7 +2644,7 @@ typedef struct HealthBox {
     void *arrowSprites;
     struct BattleSystem *battleSys;
     SysTask *unk10;
-    struct Window unk14;
+    Window unk14;
     u8 battler;
     u8 type;
     u8 selectedPartySlot;
@@ -3918,13 +3918,11 @@ BOOL LONG_CALL IsBattlerSlotValid(struct BattleSystem *battleSystem, int battler
 #ifdef DEBUG_BATTLE_SCENARIOS
 BOOL LONG_CALL CheckTrainerMessage(struct BattleSystem *bw, struct BattleStruct *sp);
 #endif
-void LONG_CALL StringExpandPlaceholders(MessageFormat *messageFormat, String *dest, String *src);
 
 u32 LONG_CALL ov12_0223C4E8(struct BattleSystem *bsys, void *window, void *data, BattleMessage *msg, int x, int y, int flag, int width, int delay);
 void LONG_CALL ov12_0223C224(struct BattleSystem *bsys, int a1);
 void LONG_CALL sub_0200E398(void *bgConfig, u32 a1, u32 a2, u32 a3, u32 heapID);
 void LONG_CALL sub_0200E5D4(void *window, BOOL dont_copy_to_vram);
-u8 LONG_CALL TextPrinterCheckActive(u8 printerId);
 u32 LONG_CALL sub_0200E3D8(void);
 void LONG_CALL BattleMessage_ExpandPlaceholders(struct BattleSystem *battleSystem, MsgData *data, BattleMessage *msg);
 

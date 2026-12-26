@@ -1,11 +1,18 @@
 #include "../include/config.h"
 #include "../include/constants/file.h"
+#include "../include/heap.h"
+#include "../include/mining/mining.h"
+#include "../include/overlay.h"
 #include "../include/repel.h"
 #include "../include/roamer.h"
 #include "../include/script.h"
 #include "../include/types.h"
 
 #define SCRIPT_NEW_CMD_REPEL_USE 0
+
+#define NUM_NEW_SCRIPT_CMDS (SCRIPT_NEW_CMD_REPEL_USE + 1)
+
+#define SCRIPT_NEW_CMD_START_MINING NUM_NEW_SCRIPT_CMDS
 
 #define SCRIPT_NEW_CMD_MAX 256
 
@@ -22,7 +29,13 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
         Repel_Use(most_recent_repel, HEAPID_MAIN_HEAP);
 #endif
         break;
-
+    case SCRIPT_NEW_CMD_START_MINING:;
+        void (*internalFunc)(void);
+        // These two lines could be moved to map load.
+        HandleLoadOverlay(OVERLAY_MINING, 2); // OVERLAY_LOAD_ASYNC
+        internalFunc = (void (*)(void))(0x0221BA00 | 1);
+        internalFunc();
+        break;
     default:
         break;
     }
