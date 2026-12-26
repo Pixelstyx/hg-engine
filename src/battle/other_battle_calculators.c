@@ -1402,12 +1402,12 @@ u8 LONG_CALL CalcSpeed(struct BattleSystem *bsys, struct BattleStruct *ctx, int 
 
     if ((ability1 != ABILITY_QUICK_FEET)
         && ctx->battlemon[client1].condition & STATUS_PARALYSIS) {
-        speed1 = QMul_RoundUp(speed1, UQ412__0_5); // gen 7 on only halves speed for paralysis
+        speed1 = QMul_RoundDown(speed1, UQ412__0_5); // gen 7 on only halves speed for paralysis
     }
 
     if ((ability2 != ABILITY_QUICK_FEET)
         && ctx->battlemon[client2].condition & STATUS_PARALYSIS) {
-        speed2 = QMul_RoundUp(speed2, UQ412__0_5); // gen 7 on only halves speed for paralysis
+        speed2 = QMul_RoundDown(speed2, UQ412__0_5); // gen 7 on only halves speed for paralysis
     }
 
 #ifdef DEBUG_SPEED_CALC
@@ -4404,6 +4404,12 @@ BOOL LONG_CALL IsAttackerOnField(struct BattleStruct *ctx)
         return FALSE;
     }
     return TRUE;
+}
+
+BOOL LONG_CALL IsAttackerOriginalMon(struct BattleStruct *ctx)
+{
+    return IsAttackerOnField(ctx)
+        && ctx->sel_mons_no[ctx->attack_client] == ctx->moveUserPartySlot[ctx->attack_client];
 }
 
 BOOL LONG_CALL CanIgnoreRedirection(struct BattleStruct *ctx, int attacker, int side)

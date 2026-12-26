@@ -22,8 +22,8 @@
 arm9 GetMonSpriteCharAndPlttNarcIdsEx 020701E4
 arm9 GetMonPicHeightBySpeciesGenderForm 020708D8
 arm9 PokeOtherFormMonsNoGet 08072634 2
-arm9 PokeIconIndexGetByMonsNumber 080741BC 3
-arm9 PokeIconCgxPatternGet 080742CC 1
+arm9 PokeIconSpriteIndex 080741BC 3
+arm9 BoxPokemon_IconFormOffset 080742CC 1
 arm9 IconPalGet 08074364 2
 arm9 ItemDataTableLoad 08078138 1
 arm9 CreateBoxMonData 0206DED0
@@ -45,7 +45,7 @@ arm9 GetItemNarcData 08077CE8 3
 
 #mon expansion
 arm9 GetPokemonOwNum 0206A304 1
-arm9 GetMonIconPalette 02074364 3
+arm9 PokeIconPaletteIndex 02074364 3
 arm9 sub_02097F6C 02097F6C 3
 arm9 GetSwarmInfoFromRand 02097F9C 3
 
@@ -164,6 +164,7 @@ arm9 CreateStarterMon_hook 020960E6 1
 0012 BtlCmd_TryFeint 02243D20 3
 0012 BtlCmd_TryPerishSong 02241A04 3
 0012 BtlCmd_Metronome 0224089C 3
+0012 BtlCmd_TryMeFirst 02243950 3
 0012 BtlCmd_TryCopycat 02243A0C 3
 0012 BtlCmd_RemoveItem 02244EF8 3
 0012 BtlCmd_CheckSpikes 02241980 3
@@ -172,7 +173,7 @@ arm9 CreateStarterMon_hook 020960E6 1
 
 #trainer data expansion
 arm9 MakeTrainerPokemonParty 08073604 3
-arm9 TT_TrainerTypeSexGet 020735F8 1
+arm9 TrainerClass_GetGenderOrTrainerCount 020735F8 1
 
 #fix money calculation -
 0012 fix_money_calc 0800829E 0
@@ -334,8 +335,8 @@ arm9 GrabCryNumSpeciesForm 02006A0C 2
 #ifdef IMPLEMENT_WILD_DOUBLE_BATTLES
 
 # r0 isn't used, can be burned
-0002 WildEncSingle 02247424 0
-0002 WildWaterEncSingle 022474E0
+0002 FieldSystem_GenerateLandRegularEncounter 02247424 0
+0002 FieldSystem_GenerateSurfingEncounter 022474E0
 # can't modify SetFieldBattleParam since it is used for sweet scent and fishing and such
 #0002 TryTriggerWildDoubleBattle 02248284 0
 0002 TryTriggerWildDoubleBattle 02246E0E 0
@@ -378,8 +379,8 @@ arm9 Summary_Entry_Hook 0208D2C4 1
 
 #endif
 
-
 arm9 CanUseItemOnMonInParty_hook 020902BC 5
+
 #ifdef IMPLEMENT_LEVEL_CAP
 
 0012 ImplementLevelCap_hook 02245A28 3

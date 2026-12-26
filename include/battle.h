@@ -1130,11 +1130,14 @@ struct BattleStruct {
     SwitchInFlags switchInFlags[CLIENT_MAX];
     AbilityProcessingFlags abilityProcessingFlags[CLIENT_MAX];
     int field_condition2; // gen5+ field conditions
-    int magicRoomCounter;
+    u32 magicRoomCounter : 4;
+    u32 mudSportCounter : 4;
+    u32 waterSportCounter : 4;
+    u32 unusedFieldCounters : 20;
 
     int recoilDamage;
     u8 pickpocketBattler;
-    u8 pickpocketAttackerSlot; // account for red card
+    u8 moveUserPartySlot[CLIENT_MAX];
 };
 
 enum {
@@ -1307,12 +1310,13 @@ struct BattleSystem {
 struct ABILITY_POPUP_WORK {
     struct BattleSystem *bsys;
     CATS_ACT_PTR icon;
-    u16 ability;
+    u16 abilityOrItem;
     u8 battler;
     u8 side;
     u8 frames;
     u8 step;
-    u8 iconResourcesLoaded;
+    u8 iconResourcesLoaded : 1;
+    u8 popupType : 7;
 };
 
 // Ability Checks - values for flag for CheckSideAbility
@@ -3929,6 +3933,7 @@ void LONG_CALL BattleMessage_ExpandPlaceholders(struct BattleSystem *battleSyste
 BOOL LONG_CALL IsBattlerSlotValid(struct BattleSystem *battleSystem, int battlerId);
 BOOL LONG_CALL GetTypeEffectivenessData(struct BattleSystem *bsys, int index, u8 *typeMove, u8 *typeMon, u8 *eff);
 BOOL LONG_CALL IsAttackerOnField(struct BattleStruct *ctx);
+BOOL LONG_CALL IsAttackerOriginalMon(struct BattleStruct *ctx);
 
 int LONG_CALL ov12_0223ABB8(struct BattleSystem *bsys, int battlerId, int side);
 
