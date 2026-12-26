@@ -1,9 +1,9 @@
-/* Overlay 154 */
+/* Overlay 131 */
 OUTPUT_ARCH(arm)
 MEMORY {
 
-        rom     : ORIGIN = 0x02245B80, LENGTH = 0xE2A0
-        ewram   : ORIGIN = 0x02245B80, LENGTH = 0xE2A0
+        rom     : ORIGIN = 0x023C8000, LENGTH = 0x18000
+        ewram   : ORIGIN = 0x023C8000, LENGTH = 0x18000
 }
 
 SECTIONS {
