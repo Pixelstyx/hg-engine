@@ -671,3 +671,5 @@ arm9 ScrCmd_CreateRoamer 02045264 1
 0012 PlayerTrainerVictoryBGM_hook 0224DA9E 3
 
 0024 BugContest_Judge 02259940
+
+arm9 sub_02065DF4 02065DF4 3
