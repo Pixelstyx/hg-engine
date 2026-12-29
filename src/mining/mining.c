@@ -952,8 +952,10 @@ static const WindowTemplate sYesNoWindowTemplate = {
 // .init section guarantees it will be right at the start.
 void __attribute__((section(".init"))) Mining_Init(void)
 {
+    debug_printf("In Mining_Init\n");
     MiningEnv_Init(Heap_Alloc(HEAPID_MAIN_HEAP, MiningEnv_Size()), gFieldSysPtr);
     Mining_ProcessMiningSpotInteract();
+    debug_printf("Finished Mining_Init!\n");
 }
 
 static void Mining_InitGameState(void)
@@ -978,6 +980,7 @@ static void Mining_InitGameState(void)
 // Can be handled on lab entrance.
 void MiningEnv_Init(void *dest, FieldSystem *fieldSystem)
 {
+    debug_printf("In MiningEnv_Init\n");
     if (sMiningEnv) {
         return;
     }
@@ -1001,6 +1004,7 @@ void MiningEnv_Init(void *dest, FieldSystem *fieldSystem)
     LoadUserFrameGfx1(fieldSystem->bg_config, BG_LAYER_MAIN_3, BASE_TILE_STANDARD_WINDOW_FRAME, 11, 0, HEAPID_FIELD1); // STANDARD_WINDOW_UNDERGROUND
 
     sMiningEnv->printerID = -1;
+    debug_printf("Finished MiningEnv_Init!");
 }
 
 int MiningEnv_Size(void)
@@ -1037,10 +1041,12 @@ void MiningEnv_Free(void)
 
 void Mining_ProcessMiningSpotInteract(void)
 {
+    debug_printf("In Mining_ProcessMiningSpotInteract\n");
     sMiningEnv->printerID = MiningTextPrinter_PrintText(sMiningEnv->textPrinter, MINING_TEXT_WALL_IS_BULGING, FALSE, NULL);
     sMiningEnv->confirmStartMiningTask = CreateSysTask(Mining_ConfirmStartMiningTask, sMiningEnv, 0);
 
     FieldSystem_PauseProcessing();
+    debug_printf("Finished Mining_ProcessMiningSpotInteract!\n");
 }
 
 static void Mining_ConfirmStartMiningTask(SysTask *sysTask, UNUSED void *unused)

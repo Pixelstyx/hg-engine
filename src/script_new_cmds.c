@@ -30,9 +30,11 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 #endif
         break;
     case SCRIPT_NEW_CMD_START_MINING:;
+        debug_printf("In SCRIPT_NEW_CMD_START_MINING\n");
         void (*internalFunc)(void);
         // These two lines could be moved to map load.
         HandleLoadOverlay(OVERLAY_MINING, 2); // OVERLAY_LOAD_ASYNC
+        debug_printf("Mining overlay loaded! Going in...\n");
         internalFunc = (void (*)(void))(0x0221BA00 | 1);
         internalFunc();
         break;
