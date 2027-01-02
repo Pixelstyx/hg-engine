@@ -952,10 +952,14 @@ static const WindowTemplate sYesNoWindowTemplate = {
 // .init section guarantees it will be right at the start.
 void __attribute__((section(".init"))) Mining_Init(void)
 {
-    debug_printf("In Mining_Init\n");
+#ifdef DEBUG_MINING
+    debug_printf("In Mining_Init:\n");
+#endif // DEBUG_MINING
     MiningEnv_Init(Heap_Alloc(HEAPID_MAIN_HEAP, MiningEnv_Size()), gFieldSysPtr);
     Mining_ProcessMiningSpotInteract();
+#ifdef DEBUG_MINING
     debug_printf("Finished Mining_Init!\n");
+#endif // DEBUG_MINING
 }
 
 static void Mining_InitGameState(void)
@@ -975,12 +979,18 @@ static void Mining_InitGameState(void)
         sMiningEnv->buriedObjectGrid[i / MINING_GAME_WIDTH][i % MINING_GAME_WIDTH] = 0;
         sMiningEnv->dirtLayers[i / MINING_GAME_WIDTH][i % MINING_GAME_WIDTH] = 2;
     }
+
+#ifdef DEBUG_MINING
+    debug_printf("Mining game state initialized.\n");
+#endif // DEBUG_MINING
 }
 
 // Can be handled on lab entrance.
 void MiningEnv_Init(void *dest, FieldSystem *fieldSystem)
 {
-    debug_printf("In MiningEnv_Init\n");
+#ifdef DEBUG_MINING
+    debug_printf("In MiningEnv_Init:\n");
+#endif // DEBUG_MINING
     if (sMiningEnv) {
         return;
     }
@@ -988,7 +998,13 @@ void MiningEnv_Init(void *dest, FieldSystem *fieldSystem)
     sMiningEnv = dest;
 
     memset(sMiningEnv, 0, sizeof(MiningEnv)); // MI_CpuFill8
-    sub_0203778C(&sMiningEnv->rand); // CommSys_Seed in pokeplatinum... probably. TODO: This is a bit of a gamble. Hopefully it's correct?
+#ifdef DEBUG_MINING
+    debug_printf("MiningEnv memset successful.\n");
+#endif // DEBUG_MINING
+    sub_0203778C(&sMiningEnv->rand); // CommSys_Seed in pokeplatinum.
+#ifdef DEBUG_MINING
+    debug_printf("Random seed set.\n");
+#endif // DEBUG_MINING
 
     sMiningEnv->fieldSystem = fieldSystem;
 
@@ -996,15 +1012,19 @@ void MiningEnv_Init(void *dest, FieldSystem *fieldSystem)
 
     // Moved from UndergroundMan_Init since it no longer exists.
     u8 renderDelay = Options_GetTextSpeed(Save_PlayerData_GetOptionsAddr(fieldSystem->savedata));
+    debug_printf("Text speed set.\n");
 
-    MiningTextPrinter_New(854, HEAP_ID_MINING, fieldSystem->bg_config, renderDelay, 500); // TEXT_BANK_MINING
+    MiningTextPrinter_New(TEXT_BANK_MINING, HEAPID_FIELD1, fieldSystem->bg_config, renderDelay, 500);
+    debug_printf("Text printer initialized.\n");
 
     TalkWinGraphicSet(fieldSystem->bg_config, BG_LAYER_MAIN_3, BASE_TILE_SCROLLING_MESSAGE_BOX, 10, 0, HEAPID_FIELD1);
-    ArcUtil_PalSet(ARC_UG_TRAP, text_window_NCLR, 0, PLTT_OFFSET(10), 4 * PALETTE_SIZE_BYTES, HEAPID_FIELD1); // TODO: What is in this NARC?
+    ArcUtil_PalSet(ARC_UG_TRAP, text_window_NCLR, 0, PLTT_OFFSET(10), 4 * PALETTE_SIZE_BYTES, HEAPID_FIELD1);
     LoadUserFrameGfx1(fieldSystem->bg_config, BG_LAYER_MAIN_3, BASE_TILE_STANDARD_WINDOW_FRAME, 11, 0, HEAPID_FIELD1); // STANDARD_WINDOW_UNDERGROUND
 
     sMiningEnv->printerID = -1;
-    debug_printf("Finished MiningEnv_Init!");
+#ifdef DEBUG_MINING
+    debug_printf("Finished MiningEnv_Init!\n");
+#endif // DEBUG_MINING
 }
 
 int MiningEnv_Size(void)
@@ -1041,12 +1061,17 @@ void MiningEnv_Free(void)
 
 void Mining_ProcessMiningSpotInteract(void)
 {
-    debug_printf("In Mining_ProcessMiningSpotInteract\n");
+#ifdef DEBUG_MINING
+    debug_printf("In Mining_ProcessMiningSpotInteract:\n");
+    debug_printf("Value of sMiningEnv: %d\n", (u32)sMiningEnv);
+#endif // DEBUG_MINING
     sMiningEnv->printerID = MiningTextPrinter_PrintText(sMiningEnv->textPrinter, MINING_TEXT_WALL_IS_BULGING, FALSE, NULL);
     sMiningEnv->confirmStartMiningTask = CreateSysTask(Mining_ConfirmStartMiningTask, sMiningEnv, 0);
 
     FieldSystem_PauseProcessing();
+#ifdef DEBUG_MINING
     debug_printf("Finished Mining_ProcessMiningSpotInteract!\n");
+#endif // DEBUG_MINING
 }
 
 static void Mining_ConfirmStartMiningTask(SysTask *sysTask, UNUSED void *unused)

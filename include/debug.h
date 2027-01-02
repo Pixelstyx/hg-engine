@@ -24,7 +24,7 @@
 // #define DEBUG_BATTLE_SCRIPT_COMMANDS
 
 // DEBUG_PRINT_OVERLAY_LOADS prints out overlay loads and unloads in the desmume window
-// #define DEBUG_PRINT_OVERLAY_LOADS
+#define DEBUG_PRINT_OVERLAY_LOADS
 
 // DEBUG_SOUND_SSEQ_LOADS prints out sseq loads from the SDAT and the free space left after the load.
 // #define DEBUG_SOUND_SSEQ_LOADS
@@ -113,5 +113,8 @@
 
 // NOCASH_GBA_PRINT swaps from desmume prints with the syscall to NO$GBA-style prints for use with i.e. melonDS
 #define NOCASH_GBA_PRINT
+
+// DEBUG_MINING shows debug information for the mining port.
+#define DEBUG_MINING
 
 #endif // DEBUG_H

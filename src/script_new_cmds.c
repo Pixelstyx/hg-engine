@@ -35,7 +35,7 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
         // These two lines could be moved to map load.
         HandleLoadOverlay(OVERLAY_MINING, 2); // OVERLAY_LOAD_ASYNC
         debug_printf("Mining overlay loaded! Going in...\n");
-        internalFunc = (void (*)(void))(0x0221BA00 | 1);
+        internalFunc = (void (*)(void))(0x0225D520 | 1);
         internalFunc();
         break;
     default:

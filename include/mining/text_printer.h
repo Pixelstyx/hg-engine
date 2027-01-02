@@ -50,6 +50,8 @@ typedef struct MiningTextPrinter {
 
 #define MINING_TEXT_BASE_TILE_MESSAGE_WINDOW (BASE_TILE_SCROLLING_MESSAGE_BOX - 73 - MESSAGE_WINDOW_TILE_COUNT)
 
+#define TEXT_BANK_MINING 854
+
 MiningTextPrinter *MiningTextPrinter_New(int bankID, int heapID, void *bgConfig, int renderDelay, int stringSize);
 void MiningTextPrinter_Free(MiningTextPrinter *textPrinter);
 void MiningTextPrinter_SetBackground(MiningTextPrinter *textPrinter, void *bgConfig, u16 messageBoxBaseTile, u16 windowBaseTile);

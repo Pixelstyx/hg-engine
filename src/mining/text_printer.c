@@ -29,8 +29,13 @@ MiningTextPrinter *MiningTextPrinter_New(int bankID, int heapID, void *bgConfig,
 {
     int size = stringSize;
     MiningTextPrinter *textPrinter = Heap_Alloc(heapID, sizeof(MiningTextPrinter));
-
+#ifdef DEBUG_MINING
+    debug_printf("Allocation of text printer to mining heap successful.\n");
+#endif // DEBUG_MINING
     memset(textPrinter, 0, sizeof(MiningTextPrinter)); // Originally MI_CpuClear8
+#ifdef DEBUG_MINING
+    debug_printf("MiningTextPrinter memset successful.\n");
+#endif // DEBUG_MINING
 
     if (size == 0) {
         size = 230;
@@ -41,10 +46,16 @@ MiningTextPrinter *MiningTextPrinter_New(int bankID, int heapID, void *bgConfig,
     textPrinter->template = MessageFormat_New(heapID);
     textPrinter->bankID = bankID;
     textPrinter->msgLoader = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, ARC_MSG_DATA, bankID, heapID);
+#ifdef DEBUG_MINING
+    debug_printf("Mining message data loaded.\n");
+#endif // DEBUG_MINING
     textPrinter->heapID = heapID;
     textPrinter->bgConfig = bgConfig;
 
     InitWindow(&textPrinter->window);
+#ifdef DEBUG_MINING
+    debug_printf("Text window initialized.\n");
+#endif // DEBUG_MINING
 
     textPrinter->messageBoxActive = FALSE;
     textPrinter->formattingNeeded = FALSE;
@@ -129,8 +140,15 @@ static int MiningTextPrinter_AddPrinter(MiningTextPrinter *textPrinter, BOOL sys
 
 int MiningTextPrinter_PrintText(MiningTextPrinter *textPrinter, int entryID, BOOL sysTaskManaged, MiningTextPrinterCallback callback)
 {
+#ifdef DEBUG_MINING
+    debug_printf("In MiningTextPrinter_PrintText:\n");
+#endif // DEBUG_MINING
     ReadMsgDataIntoString(textPrinter->msgLoader, entryID, textPrinter->mainString);
-    return MiningTextPrinter_AddPrinter(textPrinter, sysTaskManaged, callback, 0);
+    int printerID = MiningTextPrinter_AddPrinter(textPrinter, sysTaskManaged, callback, 0);
+#ifdef DEBUG_MINING
+    debug_printf("Finished MiningTextPrinter_PrintText!\n");
+#endif // DEBUG_MINING
+    return printerID;
 }
 
 int MiningTextPrinter_PrintTextInstant(MiningTextPrinter *textPrinter, int entryID, BOOL sysTaskManaged, MiningTextPrinterCallback callback)
