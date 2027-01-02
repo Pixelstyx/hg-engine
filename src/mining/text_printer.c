@@ -27,14 +27,17 @@ static void MiningTextPrinter_EraseMessageBox(MiningTextPrinter *textPrinter, en
 
 MiningTextPrinter *MiningTextPrinter_New(int bankID, int heapID, void *bgConfig, int renderDelay, int stringSize)
 {
+#ifdef DEBUG_MINING
+    debug_printf("MiningTextPrinter_New:\n");
+#endif // DEBUG_MINING
     int size = stringSize;
     MiningTextPrinter *textPrinter = Heap_Alloc(heapID, sizeof(MiningTextPrinter));
 #ifdef DEBUG_MINING
-    debug_printf("Allocation of text printer to mining heap successful.\n");
+    debug_printf("[MiningTextPrinter_New] Allocation of text printer to mining heap successful.\n");
 #endif // DEBUG_MINING
     memset(textPrinter, 0, sizeof(MiningTextPrinter)); // Originally MI_CpuClear8
 #ifdef DEBUG_MINING
-    debug_printf("MiningTextPrinter memset successful.\n");
+    debug_printf("[MiningTextPrinter_New] MiningTextPrinter memset successful.\n");
 #endif // DEBUG_MINING
 
     if (size == 0) {
@@ -47,14 +50,14 @@ MiningTextPrinter *MiningTextPrinter_New(int bankID, int heapID, void *bgConfig,
     textPrinter->bankID = bankID;
     textPrinter->msgLoader = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, ARC_MSG_DATA, bankID, heapID);
 #ifdef DEBUG_MINING
-    debug_printf("Mining message data loaded.\n");
+    debug_printf("[MiningTextPrinter_New] Mining message data loaded.\n");
 #endif // DEBUG_MINING
     textPrinter->heapID = heapID;
     textPrinter->bgConfig = bgConfig;
 
     InitWindow(&textPrinter->window);
 #ifdef DEBUG_MINING
-    debug_printf("Text window initialized.\n");
+    debug_printf("[MiningTextPrinter_New] Text window initialized.\n");
 #endif // DEBUG_MINING
 
     textPrinter->messageBoxActive = FALSE;
@@ -141,12 +144,12 @@ static int MiningTextPrinter_AddPrinter(MiningTextPrinter *textPrinter, BOOL sys
 int MiningTextPrinter_PrintText(MiningTextPrinter *textPrinter, int entryID, BOOL sysTaskManaged, MiningTextPrinterCallback callback)
 {
 #ifdef DEBUG_MINING
-    debug_printf("In MiningTextPrinter_PrintText:\n");
+    debug_printf("MiningTextPrinter_PrintText:\n");
 #endif // DEBUG_MINING
     ReadMsgDataIntoString(textPrinter->msgLoader, entryID, textPrinter->mainString);
     int printerID = MiningTextPrinter_AddPrinter(textPrinter, sysTaskManaged, callback, 0);
 #ifdef DEBUG_MINING
-    debug_printf("Finished MiningTextPrinter_PrintText!\n");
+    debug_printf("[MiningTextPrinter_PrintText] Text printed.\n");
 #endif // DEBUG_MINING
     return printerID;
 }
