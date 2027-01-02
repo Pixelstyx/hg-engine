@@ -1555,7 +1555,7 @@ wait_button
 .endm
 
 .macro queue_new_repel
-RunNewCommand NEW_COMMAND_QUEUE_NEW_REPEL, 0x800C
+RunNewCommand SCRIPT_NEW_CMD_REPEL_USE, 0x800C
 .endm
 
 // Dummy
@@ -6769,14 +6769,19 @@ move_person_facing obj_partner_poke, 0x8000, 0, 0x8001, VAR_SPECIAL_RESULT
 .endm
 
 // 208 has been reused for new script commands
-.equ NEW_COMMAND_QUEUE_NEW_REPEL, 0
+.equ SCRIPT_NEW_CMD_REPEL_USE, 0
+.equ SCRIPT_NEW_CMD_START_MINING, 1
 
 .macro RunNewCommand,slot,unk
 DummyTextTrap \slot, \unk
 .endm
 
 .macro QueueNewRepel
-RunNewCommand NEW_COMMAND_QUEUE_NEW_REPEL, 0x800C
+RunNewCommand SCRIPT_NEW_CMD_REPEL_USE, 0x800C
+.endm
+
+.macro StartMining
+RunNewCommand SCRIPT_NEW_CMD_START_MINING, 0x800C
 .endm
 
 // Dummy

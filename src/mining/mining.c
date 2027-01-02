@@ -1014,9 +1014,10 @@ void MiningEnv_Init(void *dest, FieldSystem *fieldSystem)
     u8 renderDelay = Options_GetTextSpeed(Save_PlayerData_GetOptionsAddr(fieldSystem->savedata));
     debug_printf("Text speed set.\n");
 
-    MiningTextPrinter_New(TEXT_BANK_MINING, HEAPID_FIELD1, fieldSystem->bg_config, renderDelay, 500);
+    sMiningEnv->textPrinter = MiningTextPrinter_New(TEXT_BANK_MINING, HEAPID_FIELD1, fieldSystem->bg_config, renderDelay, 500);
     debug_printf("Text printer initialized.\n");
 
+    debug_printf("[MiningEnv_Init] Before Loading all those graphics, %08X\n", sMiningEnv);
     TalkWinGraphicSet(fieldSystem->bg_config, BG_LAYER_MAIN_3, BASE_TILE_SCROLLING_MESSAGE_BOX, 10, 0, HEAPID_FIELD1);
     ArcUtil_PalSet(ARC_UG_TRAP, text_window_NCLR, 0, PLTT_OFFSET(10), 4 * PALETTE_SIZE_BYTES, HEAPID_FIELD1);
     LoadUserFrameGfx1(fieldSystem->bg_config, BG_LAYER_MAIN_3, BASE_TILE_STANDARD_WINDOW_FRAME, 11, 0, HEAPID_FIELD1); // STANDARD_WINDOW_UNDERGROUND
@@ -1076,14 +1077,18 @@ void Mining_ProcessMiningSpotInteract(void)
 
 static void Mining_ConfirmStartMiningTask(SysTask *sysTask, UNUSED void *unused)
 {
+    debug_printf("[Mining_ConfirmStartMiningTask] In this function...\n");
     if (sMiningEnv->printerID != -1) {
         if (!TextPrinterCheckActive(sMiningEnv->printerID)) {
             sMiningEnv->confirmStartMiningMenu = Std_CreateYesNoMenu(sMiningEnv->fieldSystem->bg_config, &sYesNoWindowTemplate, BASE_TILE_STANDARD_WINDOW_FRAME, 11, HEAPID_FIELD1);
             sMiningEnv->printerID = -1;
         }
+        debug_printf("[Mining_ConfirmStartMiningTask] Create YesNoMenu...\n");
     } else {
+        debug_printf("[Mining_ConfirmStartMiningTask] Confirm Result...\n");
         int input = Handle2dMenuInput_DeleteOnFinish(sMiningEnv->confirmStartMiningMenu, HEAPID_FIELD1);
 
+        debug_printf("[Mining_ConfirmStartMiningTask] Result grabbed...\n");
         u8 confirmResult;
         if (input == LIST_NOTHING_CHOSEN) {
             return;

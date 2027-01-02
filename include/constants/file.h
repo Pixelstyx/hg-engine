@@ -128,7 +128,7 @@
 
 #define HEAP_ID_MAX 161
 
-#define HEAP_ID_MINING (HEAP_ID_MAX)
+#define HEAP_ID_MINING (HEAPID_MAIN_HEAP)
 
 // overlay id's
 #define OVERLAY_WIFI                                 0
