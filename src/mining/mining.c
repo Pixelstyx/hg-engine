@@ -953,17 +953,20 @@ static const WindowTemplate sYesNoWindowTemplate = {
 void __attribute__((section(".init"))) Mining_Init(void)
 {
 #ifdef DEBUG_MINING
-    debug_printf("In Mining_Init:\n");
+    debug_printf("[Mining_Init]:\n");
 #endif // DEBUG_MINING
     MiningEnv_Init(Heap_Alloc(HEAPID_MAIN_HEAP, MiningEnv_Size()), gFieldSysPtr);
     Mining_ProcessMiningSpotInteract();
 #ifdef DEBUG_MINING
-    debug_printf("Finished Mining_Init!\n");
+    debug_printf("[Mining_Init] Finished!\n");
 #endif // DEBUG_MINING
 }
 
 static void Mining_InitGameState(void)
 {
+#ifdef DEBUG_MINING
+    debug_printf("[Mining_InitGameState]:\n");
+#endif // DEBUG_MINING
     int i;
 
     sMiningEnv->pickaxeSelected = TRUE;
@@ -981,7 +984,7 @@ static void Mining_InitGameState(void)
     }
 
 #ifdef DEBUG_MINING
-    debug_printf("Mining game state initialized.\n");
+    debug_printf("[Mining_InitGameState] Mining game state initialized.\n");
 #endif // DEBUG_MINING
 }
 
@@ -989,7 +992,7 @@ static void Mining_InitGameState(void)
 void MiningEnv_Init(void *dest, FieldSystem *fieldSystem)
 {
 #ifdef DEBUG_MINING
-    debug_printf("In MiningEnv_Init:\n");
+    debug_printf("[MiningEnv_Init]:\n");
 #endif // DEBUG_MINING
     if (sMiningEnv) {
         return;
@@ -999,11 +1002,11 @@ void MiningEnv_Init(void *dest, FieldSystem *fieldSystem)
 
     memset(sMiningEnv, 0, sizeof(MiningEnv)); // MI_CpuFill8
 #ifdef DEBUG_MINING
-    debug_printf("MiningEnv memset successful.\n");
+    debug_printf("[MiningEnv_Init] MiningEnv memset successful.\n");
 #endif // DEBUG_MINING
     sub_0203778C(&sMiningEnv->rand); // CommSys_Seed in pokeplatinum.
 #ifdef DEBUG_MINING
-    debug_printf("Random seed set.\n");
+    debug_printf("[MiningEnv_Init] Random seed set.\n");
 #endif // DEBUG_MINING
 
     sMiningEnv->fieldSystem = fieldSystem;
@@ -1012,10 +1015,10 @@ void MiningEnv_Init(void *dest, FieldSystem *fieldSystem)
 
     // Moved from UndergroundMan_Init since it no longer exists.
     u8 renderDelay = Options_GetTextSpeed(Save_PlayerData_GetOptionsAddr(fieldSystem->savedata));
-    debug_printf("Text speed set.\n");
+    debug_printf("[MiningEnv_Init] Text speed set.\n");
 
     sMiningEnv->textPrinter = MiningTextPrinter_New(TEXT_BANK_MINING, HEAPID_FIELD1, fieldSystem->bg_config, renderDelay, 500);
-    debug_printf("Text printer initialized.\n");
+    debug_printf("[MiningEnv_Init] Text printer initialized.\n");
 
     debug_printf("[MiningEnv_Init] Before Loading all those graphics, %08X\n", sMiningEnv);
     TalkWinGraphicSet(fieldSystem->bg_config, BG_LAYER_MAIN_3, BASE_TILE_SCROLLING_MESSAGE_BOX, 10, 0, HEAPID_FIELD1);
@@ -1024,7 +1027,7 @@ void MiningEnv_Init(void *dest, FieldSystem *fieldSystem)
 
     sMiningEnv->printerID = -1;
 #ifdef DEBUG_MINING
-    debug_printf("Finished MiningEnv_Init!\n");
+    debug_printf("[MiningEnv_Init] Finished!\n");
 #endif // DEBUG_MINING
 }
 
@@ -1063,32 +1066,33 @@ void MiningEnv_Free(void)
 void Mining_ProcessMiningSpotInteract(void)
 {
 #ifdef DEBUG_MINING
-    debug_printf("In Mining_ProcessMiningSpotInteract:\n");
-    debug_printf("Value of sMiningEnv: %d\n", (u32)sMiningEnv);
+    debug_printf("[Mining_ProcessMiningSpotInteract]:\n");
 #endif // DEBUG_MINING
     sMiningEnv->printerID = MiningTextPrinter_PrintText(sMiningEnv->textPrinter, MINING_TEXT_WALL_IS_BULGING, FALSE, NULL);
     sMiningEnv->confirmStartMiningTask = CreateSysTask(Mining_ConfirmStartMiningTask, sMiningEnv, 0);
 
     FieldSystem_PauseProcessing();
 #ifdef DEBUG_MINING
-    debug_printf("Finished Mining_ProcessMiningSpotInteract!\n");
+    debug_printf("[Mining_ProcessMiningSpotInteract] Finished!\n");
 #endif // DEBUG_MINING
 }
 
 static void Mining_ConfirmStartMiningTask(SysTask *sysTask, UNUSED void *unused)
 {
-    debug_printf("[Mining_ConfirmStartMiningTask] In this function...\n");
     if (sMiningEnv->printerID != -1) {
         if (!TextPrinterCheckActive(sMiningEnv->printerID)) {
+#ifdef DEBUG_MINING
+            debug_printf("[Mining_ConfirmStartMiningTask]:\n");
+#endif // DEBUG_MINING
             sMiningEnv->confirmStartMiningMenu = Std_CreateYesNoMenu(sMiningEnv->fieldSystem->bg_config, &sYesNoWindowTemplate, BASE_TILE_STANDARD_WINDOW_FRAME, 11, HEAPID_FIELD1);
             sMiningEnv->printerID = -1;
+#ifdef DEBUG_MINING
+            debug_printf("[Mining_ConfirmStartMiningTask] Created YesNoMenu. Waiting on answer...\n");
+#endif // DEBUG_MINING
         }
-        debug_printf("[Mining_ConfirmStartMiningTask] Create YesNoMenu...\n");
     } else {
-        debug_printf("[Mining_ConfirmStartMiningTask] Confirm Result...\n");
         int input = Handle2dMenuInput_DeleteOnFinish(sMiningEnv->confirmStartMiningMenu, HEAPID_FIELD1);
 
-        debug_printf("[Mining_ConfirmStartMiningTask] Result grabbed...\n");
         u8 confirmResult;
         if (input == LIST_NOTHING_CHOSEN) {
             return;
@@ -1098,6 +1102,10 @@ static void Mining_ConfirmStartMiningTask(SysTask *sysTask, UNUSED void *unused)
             confirmResult = FALSE;
             FieldSystem_ResumeProcessing();
         }
+
+#ifdef DEBUG_MINING
+        debug_printf("[Mining_ConfirmStartMiningTask] Answer chosen.\n");
+#endif // DEBUG_MINING
 
         if (confirmResult) {
             Mining_ProcessStartMiningConfirm();
@@ -1118,8 +1126,14 @@ static void Mining_ConfirmStartMiningTask(SysTask *sysTask, UNUSED void *unused)
 
 static void Mining_ProcessStartMiningConfirm()
 {
+#ifdef DEBUG_MINING
+    debug_printf("[Mining_ProcessStartMiningConfirm]:\n");
+#endif // DEBUG_MINING
     FieldSystem_PauseProcessing();
     Mining_StartGameTask(sMiningEnv->fieldSystem);
+#ifdef DEBUG_MINING
+    debug_printf("[Mining_ProcessStartMiningConfirm] Start Mining processed.\n");
+#endif // DEBUG_MINING
 }
 
 static void Mining_InitBackgrounds(void *bgConfig)
@@ -1267,7 +1281,13 @@ static void Mining_PlayHitAnimationsAndSoundEffects(int x, int y, BOOL pickaxeSe
 
 static void Mining_InitGame(MiningGameContext *ctx)
 {
+#ifdef DEBUG_MINING
+    debug_printf("[Mining_InitGame]:\n");
+#endif
     Sound_SetSceneAndPlayBGM(58, SEQ_NONE, 0); // SOUND_SCENE_SUB_58 - Hopefully this is still the right scene in HGSS...
+#ifdef DEBUG_MINING
+    debug_printf("[Mining_InitGame] Sound scene and BGM set.\n");
+#endif
     Mining_InitGameState();
 
     GfGfx_EngineATogglePlanes((1 << 0), FALSE); // GX_PLANEMASK_BG0
@@ -1364,21 +1384,33 @@ static void Mining_GameTask(SysTask *sysTask, void *data)
 
     switch (ctx->state) {
     case MINING_STATE_FADE_OUT_START:
+#ifdef DEBUG_MINING
+        debug_printf("[Mining_StartGameTask]:\n[Mining_StartGameTask] Fade out started.\n");
+#endif
         BeginNormalPaletteFade(FADE_SUB_THEN_MAIN, FADE_TYPE_CIRCLE_OUT, FADE_TYPE_CAMERA_SHUTTER_CLOSE, RGB_BLACK, 6, 1, HEAPID_FIELD1);
         ctx->state++;
         break;
     case MINING_STATE_WAIT_FOR_FADE_OUT_START:
         if (IsPaletteFadeFinished()) {
+#ifdef DEBUG_MINING
+            debug_printf("[Mining_StartGameTask] Fade out finished.\n");
+#endif
             FieldSystem_FlagNotRunningFieldMap(fieldSystem);
             ctx->state++;
         }
         break;
     case MINING_STATE_DESTROY_NETWORK_ICON:
-        if (!FieldSystem_HasParentProcess(fieldSystem)) {
+        if (!FieldSystem_HasParentProcess(fieldSystem)) { // TODO: THIS LINE IS KILL
+#ifdef DEBUG_MINING
+            debug_printf("[Mining_StartGameTask] FieldMap stopped.\n");
+#endif
             ctx->state++;
         }
         break;
     case MINING_STATE_INIT_GAME:
+#ifdef DEBUG_MINING
+        debug_printf("[Mining_StartGameTask] Initializing game...\n");
+#endif
         Mining_InitGame(ctx);
         ctx->state++;
         break;
@@ -1599,14 +1631,29 @@ static void Mining_GameTask(SysTask *sysTask, void *data)
 
 static void Mining_StartGameTask(FieldSystem *fieldSystem)
 {
+#ifdef DEBUG_MINING
+    debug_printf("[Mining_StartGameTask]:\n");
+#endif
     MiningGameContext *ctx = sys_AllocMemoryLo(HEAPID_WORLD, sizeof(MiningGameContext));
+#ifdef DEBUG_MINING
+    debug_printf("[Mining_StartGameTask] MiningGameContext allocated to heap successfully.\n");
+#endif
 
     memset(ctx, 0, sizeof(MiningGameContext)); // MI_CpuFill8
+#ifdef DEBUG_MINING
+    debug_printf("[Mining_StartGameTask] MiningGameContext memset successful.\n");
+#endif
     ctx->fieldSystem = fieldSystem;
 
     HBlankSystem_Stop(fieldSystem->unk4->hBlankSystem);
+#ifdef DEBUG_MINING
+    debug_printf("[Mining_StartGameTask] HBlankSystem stopped.\n");
+#endif
 
     sMiningEnv->miningGameTask = CreateSysTask(Mining_GameTask, ctx, 100);
+#ifdef DEBUG_MINING
+    debug_printf("[Mining_StartGameTask] SysTask created.\n");
+#endif
 }
 
 static BOOL Mining_IsBuriedObjectSlotAvailable(void)
